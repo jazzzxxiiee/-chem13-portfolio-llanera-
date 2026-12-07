@@ -1,0 +1,27 @@
+CHEM 13 – Organic Chemistry (Lecture)
+Asynchronous Activity No. 4: Build It, Read It
+
+AI USE DISCLOSURE
+
+AI tool used:
+ChatGPT by OpenAI.
+
+Purpose and extent of use:
+ChatGPT was used as a learning and productivity assistant for this activity. It was used to:
+1. Explain Design of Experiments concepts and statistical terminology.
+2. Provide guidance on navigating DOE Workbench and setting up the required designs.
+3. Explain the purpose of original and corrected analyses, model diagnostics, ANOVA, and response transformations.
+4. Help organize the portfolio structure and create an editable portfolio template.
+5. Assist with wording, formatting, and troubleshooting file-saving questions.
+
+Student responsibility and verification:
+The student is responsible for entering the assigned experimental data into DOE Workbench, operating the software, reviewing the generated analyses, performing required hand calculations, and writing conclusions based on verified results. AI-generated explanations, suggestions, and templates must be checked against the instructor's handout and actual Workbench output.
+
+Specific verification note:
+During discussion of Case 2, ChatGPT suggested that the printed response 76.4% might have been transposed to 67.4% based on the digits and replicate comparison. This suggestion has not been independently confirmed against the instructor's intended source data. The student must verify the intended correction against the official assignment instructions before changing the dataset or submitting the corrected analysis.
+
+No statistical results have been fabricated in the portfolio template. All bracketed fields are placeholders to be completed using the student's own verified work.
+
+Student: [Full name]
+Section: [Section]
+Date: [Date]
