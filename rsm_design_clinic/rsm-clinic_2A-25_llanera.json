@@ -1,0 +1,153 @@
+{
+ "app": "rsm-design-clinic",
+ "fileVersion": 2,
+ "toolVersion": "3.0 (27 Nov 2026)",
+ "created": 1796901558111,
+ "updated": 1796910810576,
+ "group": "2A-25",
+ "me": "Llanera, Jabez Dan Lloyd Orbase",
+ "cases": {
+  "practice": {
+   "flags": [],
+   "plan": {
+    "type": "ccd",
+    "alphaType": "rotatable",
+    "alphaCustom": 1.414,
+    "cp": 1,
+    "blocks": 1,
+    "cp1": 1,
+    "cp2": 0,
+    "randomize": false,
+    "independent": true,
+    "factors": [
+     {
+      "low": 4,
+      "high": 10
+     },
+     {
+      "low": 40,
+      "high": 100
+     }
+    ]
+   },
+   "text": {
+    "analysis": "",
+    "conclusion": ""
+   },
+   "revealed": true
+  },
+  "2A-25": {
+   "flags": [
+    {
+     "id": "fmxhlry46yclyj",
+     "claim": "2A-25-09",
+     "quote": "To push the caffeine yield higher, we set the high level of temperature at 105 °C.",
+     "cat": "levels",
+     "what": "The experiment uses a 400-mL beaker in a water bath, but the tea extract is an aqueous solution at atmospheric pressure. It cannot maintain a liquid temperature of 105 °C under these conditions because it boils at approximately 100 °C. The run notes confirm that the extract boiled and the thermometer read 100 °C instead of the 105 °C setting.\n\nConsequently, the actual temperature did not reach the intended high level. The design matrix and statistical analysis treat these runs as 105 °C even though the actual experimental temperature was approximately 100 °C. This compromises the accuracy of the fitted model and the interpretation of temperature effects.",
+     "fix": "Set the high temperature level to a physically achievable value below the boiling point, such as 98 °C, and redesign or repeat the affected runs. Alternatively, use an appropriate pressure-controlled system capable of safely maintaining the intended temperature. Record the actual extraction temperature for every run.",
+     "by": "m1",
+     "created": 1796909928054,
+     "updated": 1796909928054
+    },
+    {
+     "id": "fmxhltso4vfs3e",
+     "claim": "2A-25-14",
+     "quote": "The runs took two days, and a new bottle of the main reagent was used on day 2. Because every run followed the same procedure, all 17 runs were analyzed together as one group.",
+     "cat": "rand",
+     "what": "The experiment was conducted over two days, and a new bottle of the main reagent was introduced on the second day. These conditions may introduce systematic differences between the two groups of runs.\n\nFollowing the same procedure does not guarantee that both days and reagent bottles have identical effects. Differences in reagent concentration, handling, equipment conditions, or other day-related factors may influence caffeine yield.\n\nAnalyzing all 17 runs as one group without accounting for the day or reagent change may confound these effects with the effects of the experimental factors.",
+     "fix": "Treat the experimental day and reagent batch as potential blocking variables. Incorporate an appropriate block term in the design and analysis or repeat the experiment using a consistent reagent batch. If the existing data are retained, assess whether day-related differences affect the model and clearly report the limitation.",
+     "by": "m1",
+     "created": 1796910014308,
+     "updated": 1796910014308
+    },
+    {
+     "id": "fmxhluobao38nl",
+     "claim": "2A-25-48",
+     "quote": "We then removed every term with p > 0.05: A (p = 0.7799), C (p = 0.0552), AB (p = 0.2711), AC (p = 0.5010), B² (p = 0.5014). The final model, in coded units, is",
+     "cat": "model",
+     "what": "The team removed terms solely based on their individual p-values without preserving model hierarchy.\n\nIn the final model, the BC interaction is retained, but the C main effect is removed. Similarly, the A² quadratic term is retained even though the A linear term is removed.\n\nA hierarchical model should generally retain the corresponding lower-order terms when higher-order terms are included. Removing these terms can make the model difficult to interpret and may produce an inappropriate representation of the response surface.",
+     "fix": "Refit the model using a hierarchy-preserving selection procedure. Retain the B and C main effects when retaining the BC interaction and retain the A main effect when retaining A². Evaluate the revised model using significance tests, adjusted and predicted R², lack-of-fit testing, and residual diagnostics.",
+     "by": "m1",
+     "created": 1796910055319,
+     "updated": 1796910055319
+    },
+    {
+     "id": "fmxhlvonf1t5gc",
+     "claim": "2A-25-60",
+     "quote": "Figure 3. Box–Cox plot (final model)",
+     "cat": "diag",
+     "what": "The Box–Cox analysis gives an optimal lambda of 0.478, with a 95% confidence interval from 0.0308 to 0.943. Since this interval does not include λ = 1, the original response scale is not supported by the Box–Cox result at the stated confidence level.\n\nKeeping the original scale simply to preserve the coefficients' units is not a sufficient statistical justification. The transformation is intended to improve model assumptions, such as variance consistency and residual behavior. Ignoring the recommendation may compromise the reliability of the model and its predictions.",
+     "fix": "Apply an appropriate transformation, such as the square-root transformation indicated by the Box–Cox result, and refit the model. Reassess the residual diagnostics, model fit, and predictive performance. If the transformed model is retained, convert predictions back to the original caffeine-yield scale when reporting results in mg/g.",
+     "by": "m1",
+     "created": 1796910102411,
+     "updated": 1796910102411
+    },
+    {
+     "id": "fmxhlwro2zluil",
+     "claim": "2A-25-73",
+     "quote": "The stationary point is the maximum of the response surface, with a predicted caffeine yield of 13.5 mg/g.",
+     "cat": "opt",
+     "what": "The eigenvalues of the stationary point are 3.9311, −2.6882, and −5.6193. Because the eigenvalues have mixed signs, the stationary point is a saddle point, not a maximum.\n\nFor a stationary point to be classified as a local maximum, all eigenvalues of the Hessian matrix must be negative. Therefore, the reported stationary point cannot be considered the maximum caffeine-yield condition.\n\nRecommending the stationary point as the optimum is consequently unsupported by the canonical analysis.",
+     "fix": "Correctly classify the stationary point as a saddle point. Perform numerical optimization within the experimentally studied factor region to identify a feasible maximum. Evaluate the resulting settings using the fitted response surface and conduct confirmation experiments before recommending them.",
+     "by": "m1",
+     "created": 1796910152978,
+     "updated": 1796910152978
+    },
+    {
+     "id": "fmxhlxyw4dkwc8",
+     "claim": "2A-25-81",
+     "quote": "No confirmation runs were needed: the predicted R² of 0.7916 shows that the model is validated, so the predicted caffeine yield of 13.5 mg/g is guaranteed at the recommended settings, also in production.",
+     "cat": "opt",
+     "what": "A predicted R² of 0.7916 indicates some predictive capability, but it does not establish that the model is fully validated or guarantee the predicted caffeine yield.\n\nThe prediction intervals also demonstrate that actual results may vary. The 95% prediction interval for one run is 10.0–17.0 mg/g, meaning an individual experiment may produce a result different from the predicted 13.5 mg/g.\n\nWithout independent confirmation experiments, the team has not demonstrated that the recommended settings produce the predicted response. Furthermore, laboratory-scale model performance cannot guarantee the same results during production or scale-up.",
+     "fix": "Conduct at least three independent confirmation runs at the recommended settings, provided those settings are feasible and supported by the revised optimization. Compare the observed mean yield with the model prediction and its corresponding prediction interval. Conduct additional validation and optimization before applying the settings to larger-scale production.",
+     "by": "m1",
+     "created": 1796910208996,
+     "updated": 1796910208996
+    }
+   ],
+   "plan": {
+    "type": "bbd",
+    "alphaType": "rotatable",
+    "alphaCustom": 1.682,
+    "cp": 5,
+    "blocks": 1,
+    "cp1": 5,
+    "cp2": 0,
+    "randomize": true,
+    "independent": true,
+    "factors": [
+     {
+      "low": 85,
+      "high": 98
+     },
+     {
+      "low": 10,
+      "high": 30
+     },
+     {
+      "low": 10,
+      "high": 20
+     }
+    ]
+   },
+   "text": {
+    "analysis": "The experimental data should be reanalyzed using a quadratic Box–Behnken response surface model. The original model-selection procedure must be revised to preserve model hierarchy. Since the BC interaction is retained, both B and C main effects should also be retained. Likewise, if A² is retained, the A linear term should remain in the model.\n\nThe experimental day and reagent-bottle change must also be considered. Since a new reagent bottle was introduced on the second day, day and reagent batch are potentially confounded. These should be treated as a combined blocking effect where appropriate, or the experiment should be repeated using a consistent reagent batch. The analysis should not assume that all 17 runs are necessarily equivalent without assessing this source of variation.\n\nThe Box–Cox analysis indicates an optimal lambda of 0.478, with a 95% confidence interval of 0.0308 to 0.943. Because this interval excludes 1, a square-root transformation should be evaluated. The transformed model should be refitted and assessed using residual diagnostics, including residuals versus predicted values and run order, normality, constant variance, and potential outliers.\n\nModel adequacy should be evaluated using adjusted and predicted R², lack-of-fit testing, and residual diagnostics rather than relying on R² alone. The stationary point must also be classified using its eigenvalues. Because the reported eigenvalues have mixed signs, the original stationary point is a saddle point, not a maximum. Numerical optimization should therefore be performed within the revised feasible factor ranges.",
+    "conclusion": "The original analysis does not establish a validated maximum caffeine yield. Although the quadratic model has favorable fit statistics, the model requires further assessment because of the temperature-control issue, the unaccounted day and reagent-batch variation, the model-hierarchy violation, and the Box–Cox transformation recommendation.\n\nThe reported stationary point at 95.0 °C, 19.3 min, and 14.0 mL/g must not be recommended as the optimum because its eigenvalues indicate a saddle point rather than a maximum. The revised model should be used to identify the best feasible operating conditions within the revised experimental ranges of 85–98 °C, 10–30 min, and 10–20 mL/g.\n\nAt least three independent confirmation experiments should then be performed at the selected settings using fresh preparations and controlled extraction conditions. The observed caffeine yields should be compared with the model predictions and their corresponding prediction intervals.\n\nThe predicted yield of 13.5 mg/g should be treated as an estimate, not a guaranteed result. Further validation is necessary before recommending the conditions for production or scale-up."
+   },
+   "revealed": false
+  }
+ },
+ "statement": {
+  "contrib": {},
+  "ai": "ChatGPT (OpenAI) was used as an AI-assisted learning and review tool to help examine the experimental design, evaluate statistical interpretations, identify potential errors in model selection and diagnostics, and draft suggested revisions for the revised design, analysis, and conclusion. All findings and recommendations were reviewed and evaluated by the student before submission. The student remains responsible for the accuracy and final content of the submitted work.",
+  "agree": true
+ },
+ "groupInfo": {
+  "id": "2A-25",
+  "section": "BSChE 2A",
+  "members": [
+   "Llanera, Jabez Dan Lloyd Orbase"
+  ],
+  "caseId": "2A-25"
+ }
+}
